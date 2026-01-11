@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    tools:context=".MainActivity">
+
+    <androidx.camera.view.PreviewView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/preview"/>
+
+    <ru.rut.democamera.CameraGridView
+        android:id="@+id/camera_grid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <View
+        android:id="@+id/top_gradient"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:background="@drawable/gradient_top"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <View
+        android:id="@+id/bottom_gradient"
+        android:layout_width="match_parent"
+        android:layout_height="320dp"
+        android:background="@drawable/gradient_bottom"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <ImageButton
+        android:id="@+id/grid_toggle_btn"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="16dp"
+        android:src="@drawable/ic_grid"
+        android:background="@drawable/circle_button_background"
+        android:contentDescription="@string/toggle_grid"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <TextView
+        android:id="@+id/timer_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:text="00:00"
+        android:textColor="@color/iphone_yellow"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        android:padding="8dp"
+        android:background="#80000000"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <TextView
+        android:id="@+id/focus_indicator"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:visibility="gone"
+        android:background="@drawable/focus_indicator"
+        tools:layout_editor_absoluteX="150dp"
+        tools:layout_editor_absoluteY="300dp"
+        tools:ignore="MissingConstraints" />
+
+    <LinearLayout
+        android:id="@+id/zoom_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="8dp"
+        android:background="@drawable/zoom_background"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@id/img_capture_btn"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/zoom_text_1x"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1x"
+            android:textColor="@color/iphone_yellow"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"/>
+
+        <SeekBar
+            android:id="@+id/zoom_slider"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="@color/iphone_yellow"
+            android:thumbTint="@color/iphone_yellow"
+            android:progressBackgroundTint="@color/iphone_gray_dark"/>
+
+        <TextView
+            android:id="@+id/zoom_text_max"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="5x"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"/>
+
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/img_capture_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="80dp"
+        android:contentDescription="@string/take_a_photo"
+        app:srcCompat="@drawable/outline_camera_24"
+        app:fabSize="normal"
+        app:tint="@color/black"
+        app:backgroundTint="@color/iphone_yellow"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/mode_toggle_group"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="50dp"
+        app:singleSelection="true"
+        app:checkedButton="@id/photo_mode_btn"
+        app:layout_constraintTop_toBottomOf="@id/img_capture_btn"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/photo_mode_btn"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="30dp"
+            android:layout_height="36dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            app:backgroundTint="@android:color/transparent"
+            app:icon="@drawable/outline_camera_24"
+            app:iconPadding="2dp"
+            app:iconSize="16dp"
+            app:iconTint="@color/white"
+            app:strokeColor="@color/iphone_gray_light"
+            app:strokeWidth="2dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/video_mode_btn"
+            android:layout_width="30dp"
+            android:layout_height="36dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:textSize="11sp"
+            android:textColor="@color/white"
+            app:iconSize="16dp"
+            app:icon="@drawable/outline_camera_video_24"
+            app:iconTint="@color/white"
+            app:iconPadding="2dp"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/iphone_gray_light"
+            app:backgroundTint="@android:color/transparent"
+            style="@style/Widget.Material3.Button.OutlinedButton"/>
+
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/switch_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="80dp"
+        android:contentDescription="@string/switch_camera"
+        app:srcCompat="@drawable/outline_360_24"
+        app:fabSize="mini"
+        app:tint="@color/black"
+        app:backgroundTint="@color/iphone_gray_light"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/img_capture_btn"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/gallery_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="80dp"
+        android:contentDescription="@string/gallery"
+        app:srcCompat="@drawable/outline_browse_24"
+        app:fabSize="mini"
+        app:tint="@color/black"
+        app:backgroundTint="@color/iphone_gray_light"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/img_capture_btn" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

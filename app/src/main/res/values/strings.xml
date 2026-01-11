@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">DemoCamera</string>
+    <string name="take_a_photo">Take a photo</string>
+    <string name="switch_camera">Switch camera</string>
+    <string name="gallery">Gallery</string>
+    <string name="photo">Photo</string>
+    <string name="video">Video</string>
+    <string name="delete">Delete</string>
+    <string name="back">Back</string>
+    <string name="toggle_grid">Toggle grid</string>
+</resources>
