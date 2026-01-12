@@ -1,4 +1,4 @@
-package ru.rut.democamera
+package ru.rut.democamera.media
 
 import android.net.Uri
 import android.view.LayoutInflater

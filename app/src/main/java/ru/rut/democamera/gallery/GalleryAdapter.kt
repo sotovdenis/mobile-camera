@@ -1,4 +1,4 @@
-package ru.rut.democamera
+package ru.rut.democamera.gallery
 
 import android.view.LayoutInflater
 import android.view.ViewGroup

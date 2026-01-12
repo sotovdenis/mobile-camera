@@ -1,4 +1,4 @@
-package ru.rut.democamera
+package ru.rut.democamera.gallery
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle

@@ -1,4 +1,4 @@
-package ru.rut.democamera
+package ru.rut.democamera.gallery
 
 import android.content.Intent
 import android.view.LayoutInflater
@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import ru.rut.democamera.media.MediaViewerActivity
 import ru.rut.democamera.databinding.ItemGalleryGridBinding
 import java.io.File
 import java.text.SimpleDateFormat

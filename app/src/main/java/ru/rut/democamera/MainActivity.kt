@@ -3,8 +3,6 @@ package ru.rut.democamera
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
-import android.os.Build
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Handler
@@ -16,7 +14,6 @@ import android.view.View
 import android.widget.SeekBar
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.camera.core.*
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.video.*
@@ -25,11 +22,13 @@ import androidx.core.net.toUri
 import com.google.android.material.snackbar.Snackbar
 import com.google.common.util.concurrent.ListenableFuture
 import ru.rut.democamera.databinding.ActivityMainBinding
+import ru.rut.democamera.gallery.GalleryActivity
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import androidx.core.graphics.drawable.toDrawable
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -47,6 +46,7 @@ class MainActivity : AppCompatActivity() {
     private var recordingStartTime = 0L
     private val timerHandler = Handler(Looper.getMainLooper())
     private val timerRunnable = object : Runnable {
+        @SuppressLint("DefaultLocale")
         override fun run() {
             val elapsedMillis = System.currentTimeMillis() - recordingStartTime
             val seconds = (elapsedMillis / 1000) % 60
@@ -58,7 +58,7 @@ class MainActivity : AppCompatActivity() {
 
     private val focusIndicatorHandler = Handler(Looper.getMainLooper())
 
-    private val cameraPermissionResult = // ml7
+    private val cameraPermissionResult = 
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (isGranted) {
                 startCamera()
@@ -67,16 +67,16 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-    private val audioPermissionResult = // ml7
+    private val audioPermissionResult = 
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (!isGranted) {
                 Toast.makeText(this, "Audio permission needed for video", Toast.LENGTH_SHORT).show()
             }
         }
 
-    private fun startCamera() { // ml7
+    private fun startCamera() { 
         val preview = Preview.Builder().build().also {
-            it.setSurfaceProvider(binding.preview.surfaceProvider)
+            it.surfaceProvider = binding.preview.surfaceProvider
         }
 
         cameraProviderFuture.addListener({
@@ -111,7 +111,8 @@ class MainActivity : AppCompatActivity() {
         }, ContextCompat.getMainExecutor(this))
     }
 
-    private fun setupZoomControls() { // ml7
+    @SuppressLint("DefaultLocale")
+    private fun setupZoomControls() {
         camera?.cameraInfo?.zoomState?.observe(this) { zoomState ->
             val maxZoom = zoomState.maxZoomRatio
             val minZoom = zoomState.minZoomRatio
@@ -144,7 +145,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    private fun setupTapToFocus() { // ml7
+    private fun setupTapToFocus() { 
         binding.preview.setOnTouchListener { view, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
@@ -161,7 +162,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun showFocusIndicator(x: Float, y: Float) { // ml7
+    private fun showFocusIndicator(x: Float, y: Float) { 
         binding.focusIndicator.x = x - binding.focusIndicator.width / 2
         binding.focusIndicator.y = y - binding.focusIndicator.height / 2
         binding.focusIndicator.visibility = View.VISIBLE
@@ -173,7 +174,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    private fun setupPinchToZoom() { // ml7
+    private fun setupPinchToZoom() { 
         val scaleGestureDetector = ScaleGestureDetector(this,
             object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
                 override fun onScale(detector: ScaleGestureDetector): Boolean {
@@ -220,8 +221,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.M)
-    override fun onCreate(savedInstanceState: Bundle?) { // ml7
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         supportActionBar?.hide()
@@ -291,7 +291,7 @@ class MainActivity : AppCompatActivity() {
         binding.cameraGrid.visibility = if (isGridVisible) View.VISIBLE else View.GONE
     }
 
-    private fun switchCamera() { // ml7
+    private fun switchCamera() { 
         if (isRecording) {
             stopVideoRecording()
             Handler(Looper.getMainLooper()).postDelayed({
@@ -315,14 +315,14 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    override fun onDestroy() { // ml7
+    override fun onDestroy() { 
         super.onDestroy()
         cameraExecutor.shutdown()
         timerHandler.removeCallbacks(timerRunnable)
         focusIndicatorHandler.removeCallbacksAndMessages(null)
     }
 
-    private fun takePhoto() { // ml7
+    private fun takePhoto() { 
         val imageCapture = imageCapture ?: return
 
         val fileName = SimpleDateFormat("yyyy-MM-dd-HH-mm-ss-SSS", Locale.US)
@@ -347,7 +347,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     @SuppressLint("MissingPermission")
-    private fun startVideoRecording() { // ml7
+    private fun startVideoRecording() { 
         val videoCapture = videoCapture ?: return
 
         val fileName = SimpleDateFormat("yyyy-MM-dd-HH-mm-ss-SSS", Locale.US)
@@ -380,7 +380,7 @@ class MainActivity : AppCompatActivity() {
             }
     }
 
-    private fun stopVideoRecording() { // ml7
+    private fun stopVideoRecording() { 
         recording?.stop()
         recording = null
         isRecording = false
@@ -389,10 +389,9 @@ class MainActivity : AppCompatActivity() {
         timerHandler.removeCallbacks(timerRunnable)
     }
 
-    @RequiresApi(Build.VERSION_CODES.M)
     private fun animateFlash() {
         binding.root.postDelayed({
-            binding.root.foreground = ColorDrawable(Color.WHITE)
+            binding.root.foreground = Color.WHITE.toDrawable()
             binding.root.postDelayed({
                 binding.root.foreground = null
             }, 50)

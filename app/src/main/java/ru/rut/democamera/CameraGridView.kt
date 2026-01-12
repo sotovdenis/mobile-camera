@@ -18,7 +18,7 @@ class CameraGridView @JvmOverloads constructor(
         style = Paint.Style.STROKE
     }
 
-    override fun onDraw(canvas: Canvas) { // ml7
+    override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
         val width = width.toFloat()
